@@ -1,0 +1,103 @@
+# Sistema de Reservas de Habitaciones
+
+# Lista para almacenar las reservas
+reservas = []
+
+# Función para crear una reserva
+def crear_reserva():
+    print("\n--- Crear Reserva ---")
+    nombre = input("Ingrese el nombre del huésped: ")
+    habitacion = input("Ingrese el número de habitación: ")
+    dias = int(input("Ingrese la cantidad de días de estancia: "))
+    precio = float(input("Ingrese el precio por noche: "))
+    total = dias * precio
+    reserva = {
+        "nombre": nombre,
+        "habitacion": habitacion,
+        "días": dias,
+        "precio": precio,
+        "total": total
+    }
+    reservas.append(reserva)
+    print("Reserva creada con éxito.\n")
+
+# Función para consultar reservas
+def consultar_reservas():
+    print("\n--- Consultar Reservas ---")
+    if not reservas:
+        print("No hay reservas registradas.\n")
+    else:
+        for i, r in enumerate(reservas, start=1):
+            print(f"Reserva {i}:")
+            print(f"  Huésped: {r['nombre']}")
+            print(f"  Habitación: {r['habitacion']}")
+            print(f"  Días: {r['días']}")
+            print(f"  Precio por noche: ${r['precio']}")
+            print(f"  Total: ${r['total']}\n")
+
+# Función para actualizar una reserva
+def actualizar_reserva():
+    print("\n--- Actualizar Reserva ---")
+    nombre = input("Ingrese el nombre del huésped a actualizar: ")
+    for r in reservas:
+        if r["nombre"] == nombre:
+            print("Reserva encontrada. Ingrese los nuevos datos.")
+            r["habitacion"] = input("Nuevo número de habitación: ")
+            r["días"] = int(input("Nueva cantidad de días: "))
+            r["precio"] = float(input("Nuevo precio por noche: "))
+            r["total"] = r["días"] * r["precio"]
+            print("Reserva actualizada con éxito.\n")
+            return
+    print("Reserva no encontrada.\n")
+
+# Función para cancelar una reserva
+def cancelar_reserva():
+    print("\n--- Cancelar Reserva ---")
+    nombre = input("Ingrese el nombre del huésped a cancelar: ")
+    for r in reservas:
+        if r["nombre"] == nombre:
+            reservas.remove(r)
+            print("Reserva cancelada con éxito.\n")
+            return
+    print("Reserva no encontrada.\n")
+
+# Función para generar un reporte
+def generar_reporte():
+    print("\n--- Reporte de Reservas ---")
+    if not reservas:
+        print("No hay reservas registradas.\n")
+    else:
+        total_ingresos = sum(r["total"] for r in reservas)
+        print(f"Número de reservas: {len(reservas)}")
+        print(f"Ingresos totales: ${total_ingresos}\n")
+
+# Menú principal
+def menu():
+    while True:
+        print("=== Sistema de Reservas ===")
+        print("1. Crear reserva")
+        print("2. Consultar reservas")
+        print("3. Actualizar reserva")
+        print("4. Cancelar reserva")
+        print("5. Generar reporte")
+        print("6. Salir")
+        opcion = input("Seleccione una opción: ")
+        if opcion == "1":
+            crear_reserva()
+        elif opcion == "2":
+            consultar_reservas()
+        elif opcion == "3":
+            actualizar_reserva()
+        elif opcion == "4":
+            cancelar_reserva()
+        elif opcion == "5":
+            generar_reporte()
+        elif opcion == "6":
+            print("Saliendo del sistema...")
+            break
+        else:
+            print("Opción inválida, intente de nuevo.\n")
+
+# Ejecutar el programa
+if __name__ == "__main__":
+    menu()
